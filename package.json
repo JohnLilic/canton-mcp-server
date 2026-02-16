@@ -1,0 +1,56 @@
+{
+  "name": "canton-mcp-server",
+  "version": "0.1.0",
+  "description": "Read-only MCP server for querying Canton Network ledger data",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "canton-mcp-server": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "lint": "oxlint src/ tests/",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts"
+  },
+  "keywords": [
+    "canton",
+    "mcp",
+    "model-context-protocol",
+    "ledger",
+    "daml",
+    "blockchain",
+    "ai-agent"
+  ],
+  "author": "",
+  "license": "0BSD",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/JohnLilic/canton-mcp-server.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.26.0",
+    "zod": "3.25.67"
+  },
+  "devDependencies": {
+    "@types/node": "22.13.4",
+    "oxlint": "0.16.6",
+    "tsx": "4.19.3",
+    "typescript": "5.7.3",
+    "vitest": "3.0.5"
+  },
+  "mcpServers": {
+    "canton": {
+      "command": "canton-mcp-server",
+      "transport": "stdio"
+    }
+  }
+}
